@@ -1,0 +1,59 @@
+ESP-IDF Project Structure for Bluetooth Buzzer
+==============================================
+
+After running "idf.py create-project bluetooth_buzzer", you should have:
+
+bluetooth_buzzer/
+├── CMakeLists.txt                  ← Use provided CMakeLists.txt
+├── main/
+│   ├── CMakeLists.txt             ← Use provided main_CMakeLists.txt
+│   └── bluetooth_buzzer.c         ← Use provided main_bluetooth_buzzer.c
+├── sdkconfig                      ← Generated after first build
+├── sdkconfig.defaults             ← Optional: default config
+└── README.md
+
+File Mappings:
+--------------
+1. Copy "CMakeLists.txt" to:
+   bluetooth_buzzer/CMakeLists.txt
+
+2. Copy "main_CMakeLists.txt" to:
+   bluetooth_buzzer/main/CMakeLists.txt
+
+3. Copy "main_bluetooth_buzzer.c" to:
+   bluetooth_buzzer/main/bluetooth_buzzer.c
+
+Quick Start:
+------------
+1. Create project directory structure:
+   mkdir -p bluetooth_buzzer/main
+
+2. Copy the three files to their respective locations (as shown above)
+
+3. Set target:
+   cd bluetooth_buzzer
+   idf.py set-target esp32
+
+4. Configure (enable Bluetooth Classic):
+   idf.py menuconfig
+   → Component config → Bluetooth → Enable Bluetooth
+   → Bluetooth → Bluetooth controller → BR/EDR
+   → Bluetooth → Bluedroid Options → Classic Bluetooth
+   → Bluetooth → Bluedroid Options → SPP
+
+5. Build:
+   idf.py build
+
+6. Flash:
+   idf.py -p COM3 flash monitor
+
+Alternatively (Quick Method):
+------------------------------
+If you prefer Arduino IDE, use the existing "esp32_buzzer_code.ino" file instead.
+The Arduino version is simpler to set up for beginners.
+
+ESP-IDF is recommended for:
+- Professional development
+- Better performance tuning
+- More control over Bluetooth stack
+- Integration with other ESP-IDF features

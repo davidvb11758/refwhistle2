@@ -1,0 +1,7 @@
+# CMakeLists.txt for main component
+# Place this file in: bluetooth_buzzer/main/CMakeLists.txt
+
+idf_component_register(
+    SRCS "bluetooth_buzzer.c"
+    INCLUDE_DIRS "."
+)
